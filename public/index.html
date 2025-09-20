@@ -1,0 +1,93 @@
+<!-- public/index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MemeHub — Tech Memes 2025</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>MemeHub <small>— Tech & GenZ Memes (freshers vs experience)</small></h1>
+      <div class="controls">
+        <input id="search" placeholder="Search memes, tags, titles..." />
+        <select id="filterType">
+          <option value="">All</option>
+          <option value="image">Image</option>
+          <option value="video">Video</option>
+        </select>
+        <button id="newMemeBtn">+ Add Meme</button>
+      </div>
+    </header>
+
+    <main>
+      <aside class="sidebar">
+        <h3>Popular tags</h3>
+        <div id="tagsContainer"></div>
+        <h3>Quick categories</h3>
+        <div class="quick-cats">
+          <button data-tag="freshers">Freshers</button>
+          <button data-tag="experience">Experience</button>
+          <button data-tag="2025">2025</button>
+          <button data-tag="devops">DevOps</button>
+        </div>
+      </aside>
+
+      <section class="content">
+        <div id="list" class="grid"></div>
+        <div class="pagination">
+          <button id="prev">Prev</button>
+          <span id="pageInfo">Page 1</span>
+          <button id="next">Next</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal: view meme -->
+    <div id="viewModal" class="modal hidden">
+      <div class="modal-content">
+        <button class="close" id="closeView">✕</button>
+        <div id="viewArea"></div>
+        <div class="view-actions">
+          <button id="overlayBtn">Add overlay text</button>
+          <button id="editBtn">Edit</button>
+          <button id="deleteBtn">Delete</button>
+          <button id="copyLinkBtn">Copy link</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: add/edit -->
+    <div id="editModal" class="modal hidden">
+      <div class="modal-content">
+        <button class="close" id="closeEdit">✕</button>
+        <h3 id="editTitle">Add Meme</h3>
+        <form id="memeForm">
+          <label>Title <input name="title" required /></label>
+          <label>Type
+            <select name="type">
+              <option value="image">Image</option>
+              <option value="video">Video</option>
+            </select>
+          </label>
+          <label>Media URL <input name="url" placeholder="https://..." required /></label>
+          <label>Tags (comma separated) <input name="tags" /></label>
+          <label>Author <input name="author" /></label>
+          <div class="form-actions">
+            <button type="submit">Save</button>
+            <button type="button" id="cancelEdit">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer>
+      <small>Built by Shraddha — Interactive meme hub for tech laughs (2025)</small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

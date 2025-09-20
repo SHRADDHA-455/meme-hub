@@ -1,0 +1,52 @@
+/* public/styles.css */
+:root{
+  --bg:#0f1724; --card:#0b1220; --accent:#7c3aed; --muted:#9aa4b2; --glass: rgba(255,255,255,0.03);
+  --radius:12px; --gap:14px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;
+  background: linear-gradient(180deg,#071028 0%, #081229 100%); color:#e6eef6;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+.app{max-width:1200px;margin:24px auto;padding:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header h1{margin:0;font-size:20px}
+header small{display:block;font-size:12px;color:var(--muted)}
+.controls{display:flex;gap:8px;align-items:center}
+.controls input, .controls select{padding:8px 10px;border-radius:8px;border:none;background:var(--glass);color:inherit}
+.controls button{background:var(--accent);border:none;padding:8px 12px;border-radius:10px;color:#fff;cursor:pointer}
+
+main{display:flex;gap:18px;margin-top:18px}
+.sidebar{width:220px;background:rgba(255,255,255,0.02);padding:12px;border-radius:12px}
+.sidebar h3{margin-top:0;font-size:14px}
+#tagsContainer button, .quick-cats button{display:inline-block;margin:6px 6px 6px 0;padding:6px 10px;background:var(--glass);border-radius:999px;border:none;color:var(--muted);cursor:pointer}
+
+.content{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:10px;border-radius:12px;overflow:hidden;position:relative}
+.card img, .card video{width:100%;height:150px;object-fit:cover;border-radius:8px}
+.card h4{margin:8px 0 4px;font-size:14px}
+.card .meta{font-size:12px;color:var(--muted)}
+.card .tags{margin-top:6px}
+.card .tags span{font-size:11px;padding:4px 8px;border-radius:8px;background:rgba(0,0,0,0.2);margin-right:6px;color:var(--muted);cursor:pointer}
+
+.pagination{display:flex;justify-content:center;align-items:center;gap:10px;padding:18px}
+.pagination button{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:6px 12px;border-radius:8px;color:var(--muted);cursor:pointer}
+
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(3,6,12,0.6);z-index:50}
+.modal.hidden{display:none}
+.modal-content{background:#071228;padding:16px;border-radius:12px;max-width:900px;width:90%;position:relative}
+.modal .close{position:absolute;right:10px;top:8px;border:none;background:transparent;color:var(--muted);font-size:18px;cursor:pointer}
+.view-actions{display:flex;gap:8px;margin-top:10px}
+.view-actions button{padding:8px 10px;border-radius:8px;border:none;background:var(--glass);cursor:pointer;color:var(--muted)}
+
+form label{display:block;margin:8px 0;font-size:13px}
+form input, form select{width:100%;padding:8px;border-radius:8px;border:none;background:var(--glass);color:inherit}
+.form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.form-actions button{padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+footer{margin-top:18px;text-align:center;color:var(--muted)}
+@media(max-width:800px){
+  main{flex-direction:column}
+  .sidebar{width:100%}
+}

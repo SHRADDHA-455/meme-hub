@@ -1,0 +1,18 @@
+{
+  "name": "meme-hub",
+  "version": "1.0.0",
+  "description": "Single-page interactive meme website with CRUD, search, filters and 250+ memes",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "generate": "node generate_memes.js"
+  },
+  "author": "Shraddha Waghmare",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "body-parser": "^1.20.2",
+    "nanoid": "^4.0.0"
+  }
+}
